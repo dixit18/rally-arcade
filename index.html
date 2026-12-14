@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101124">
+<title>Rally Arcade · Free games for quick breaks</title>
+<meta name="description" content="Play Take or Trap, a free chess challenge in your browser. Judge a capture, see the consequences and try ten fresh positions each day.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a href="./" class="brand"><img src="logo.svg" alt="" width="39" height="39">Rally <i>Arcade</i></a>
+<nav aria-label="Main"><a href="#games">Games</a><button data-open="about">About</button></nav>
+<a href="../take-or-trap/#daily" class="daily"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z" fill="currentColor"/></svg>Daily 10</a>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="hero-text">
+<div class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 0 2 7 7-4-4 7 7 2-7 2 4 7-7-4-2 7-2-7-7 4 4-7-7-2 7-2-4-7 7 4Z"/></svg>Featured game</div>
+<h1 id="title">Take <em>or</em> Trap</h1>
+<p>A piece is yours for the taking. Is it a gift or a setup? Read the board and make the call.</p>
+<div class="actions"><a class="play" href="../take-or-trap/#classic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3Q5 1 7 2L22 11Q24 12 22 13L7 22Q5 23 5 21Z"/></svg>Play now</a><button class="outline" data-open="demo">Try a puzzle</button></div>
+</div>
+<button class="art" data-open="demo" aria-label="Try a chess puzzle"><img src="poster.svg" alt="" width="640" height="470"></button>
+</section>
+<section id="games" aria-labelledby="section-title">
+<div class="row">
+<h2 id="section-title">Choose a mode</h2>
+<div class="filter" role="group" aria-label="Filter modes"><button data-filter="all" aria-pressed="true">All</button><button data-filter="round" aria-pressed="false">10 puzzles</button><button data-filter="endless" aria-pressed="false">Arcade</button></div>
+</div>
+<div class="modes">
+<a class="game" data-mode="round" href="../take-or-trap/#classic">
+<div class="pic"><svg viewBox="0 0 110 110" aria-hidden="true">
+<g transform="rotate(-10 55 55)" stroke-width="5" stroke-linejoin="round" stroke="currentColor" fill="var(--cream)">
+<rect x="12" y="19" width="81" height="79" rx="7" fill="currentColor"/>
+<rect x="17" y="13" width="81" height="79" rx="7"/>
+<path fill="currentColor" stroke="none" d="M21 17h24v24H21zM71 17h24v24H71zM45 41h26v25H45zM21 66h24v24H21zM71 66h24v24H71z"/></g></svg></div>
+<div><small>Openings</small><h3>Classic 10</h3></div><span>↗</span>
+</a>
+<a class="game" data-mode="round" href="../take-or-trap/#daily">
+<div class="pic"><svg viewBox="0 0 110 110" aria-hidden="true"><g transform="rotate(8 55 55)" stroke="currentColor" stroke-width="5" fill="var(--cream)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="25" width="79" height="72" rx="8" fill="currentColor"/><rect x="16" y="20" width="79" height="70" rx="8"/><path d="M17 42h77M36 12v16m39-16v16"/><path d="m56 47 5 12 13 1-10 9 3 13-11-7-12 7 3-13-10-9 14-1Z" fill="#ff7047" stroke-width="4"/></g></svg></div>
+<div><small>Daily mix</small><h3>Daily 10</h3></div><span>↗</span>
+</a>
+<a class="game" data-mode="endless" href="../take-or-trap/#survival">
+<div class="pic"><svg viewBox="0 0 110 110" aria-hidden="true"><g transform="rotate(-9 55 55)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M56 98 16 58V47H8V27H19V17H43V27H55V38H57V27H68V17H91V27H102V47H94V58Z" fill="currentColor"/><path d="M56 89 16 50V39H8V19H19V10H43V19H55V30H57V19H68V10H91V19H102V39H94V50Z" fill="var(--cream)"/><path d="M24 36V25H35" fill="none"/></g></svg></div>
+<div><small>Three lives</small><h3>Survival</h3></div><span>↗</span>
+</a>
+<a class="game" data-mode="endless" href="../take-or-trap/#blitz">
+<div class="pic"><svg viewBox="0 0 110 110" aria-hidden="true">
+<g transform="rotate(8 55 55)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="var(--cream)">
+<path d="M55 12v18M45 10h20M81 35l9-9M85 21l10 10" stroke-width="7"/>
+<circle cx="55" cy="65" r="37" fill="currentColor"/><circle cx="55" cy="59" r="37"/><path fill="#b8abff" d="M55 30V59L79 44Q72 31 55 30Z" stroke-width="3"/><path d="M55 58L39 72" stroke-width="6"/>
+</g></svg></div>
+<div><small>Timed</small><h3>Blitz</h3></div><span>↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer><span>Rally Arcade</span><button data-open="about">About</button><button data-open="privacy">Privacy</button></footer>
+<dialog id="demo" aria-labelledby="demo-title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<div class="tag">Warm-up · White to move</div><h2 id="demo-title">Take the rook?</h2>
+<p id="proposal"></p><div id="board" role="img"></div>
+<div id="decision"><button id="take" class="play">Take</button><button id="trap" class="play">Trap</button></div>
+<div id="response" aria-live="polite"></div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="about-title">Rally Arcade</h2>
+<p>Quick games for the gap between two things. Start with Take or Trap, our chess game about spotting a bad deal.</p>
+<p>Follow the arrow and decide whether the capture works. Watch the moves play out, then take another shot at the ones you missed. You can install the game from a supported browser and play offline after your first visit.</p>
+<a href="../take-or-trap/#classic" class="play">Play Take or Trap ↗</a></dialog>
+<dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2>
+<p>This arcade page uses no trackers, ads or cookies. Take or Trap saves your scores, mistakes and preferences in your browser. Clearing this site’s data removes that progress.</p>
+<p>Your score leaves the game only when you choose to share it. The web host receives standard request details such as your IP address when serving pages.</p></dialog>
+<script src="arcade.js"></script></body></html>
+
+
+
