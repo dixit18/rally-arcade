@@ -87,3 +87,9 @@ h3{font-size:25px}.filter button{height:36px;padding-inline:15px;font-size:13px}
 #board span:before{content:attr(data-rank);top:3%;left:5%}
 #board span:after{content:attr(data-file);right:5%;bottom:2%}
 @media(prefers-reduced-motion:reduce){.art:hover img,.game:hover .pic svg{transform:none}}
+.tools a{display:flex;align-items:center;gap:30px;margin:0 0 36px;padding:22px 28px;border:1px solid var(--edge);border-radius:20px;background:#23263e;color:#e6ebff}
+.tools small{color:#b8abff;font-size:11px;letter-spacing:1.6px;font-weight:bold}
+.tools b{display:block;font-size:24px;margin-top:4px}
+.tools strong{margin-left:auto;color:var(--lime);font-size:25px}
+.tools a:hover{border-color:var(--lime)}
+@media(max-width:680px){.tools a{padding:16px;gap:12px;flex-wrap:wrap}.tools a span:nth-child(2){order:3;width:100%;line-height:1.45}}
