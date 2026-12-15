@@ -11,7 +11,7 @@
 <body>
 <header>
 <a href="./" class="brand"><img src="logo.svg" alt="" width="39" height="39">Rally <i>Arcade</i></a>
-<nav aria-label="Main"><a href="#games">Games</a><button data-open="about">About</button></nav>
+<nav aria-label="Main"><a href="#tools">Tools</a><a href="#games">Games</a><button data-open="about">About</button></nav>
 <a href="../take-or-trap/#daily" class="daily"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z" fill="currentColor"/></svg>Daily 10</a>
 </header>
 <main>
@@ -57,9 +57,12 @@
 </a>
 </div>
 </section>
-<aside class="tools" aria-label="Useful apps">
+<aside id="tools" class="tools" aria-label="Useful apps">
+<h2>Everyday tools</h2>
+<div class="toolgrid">
+<a href="../lanepulse/"><span><small>SWIMMING</small><b>LanePulse</b></span><span>Run up to four swim intervals on one pace clock.</span><strong aria-hidden="true">↗</strong></a>
 <a href="../foldback/"><span><small>STUDY TOOL</small><b>Foldback</b></span><span>Practice your flashcards and print only the ones you missed.</span><strong aria-hidden="true">↗</strong></a>
-</aside>
+</div></aside>
 </main>
 <footer><span>Rally Arcade</span><button data-open="about">About</button><button data-open="privacy">Privacy</button></footer>
 <dialog id="demo" aria-labelledby="demo-title">
@@ -75,7 +78,7 @@
 <a href="../take-or-trap/#classic" class="play">Play Take or Trap ↗</a></dialog>
 <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2>
 <p>This arcade page uses no trackers, ads or cookies. Take or Trap saves your scores, mistakes and preferences in your browser. Clearing this site’s data removes that progress.</p>
-<p>Foldback saves your flashcards in this browser. Your score leaves the game only when you choose to share it. The web host receives standard request details such as your IP address when serving pages.</p></dialog>
+<p>LanePulse saves lane setups in this browser. Foldback saves your flashcards in this browser. Your score leaves the game only when you choose to share it. The web host receives standard request details such as your IP address when serving pages.</p></dialog>
 <script src="arcade.js"></script></body></html>
 
 
