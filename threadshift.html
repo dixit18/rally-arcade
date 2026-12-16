@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadshift · Compare cross-stitch progress photos</title>
+<meta name="description" content="Match two stitches across photos, slide between sessions and save a side-by-side PNG. Free in your browser, no account needed.">
+<link rel="canonical" href="https://dixit18.github.io/rally-arcade/threadshift.html">
+<meta property="og:title" content="Threadshift · See what you stitched">
+<meta property="og:description" content="Try the Alpine dusk slider, then line up your own cross-stitch photos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dixit18.github.io/rally-arcade/threadshift.html">
+<meta property="og:image" content="https://dixit18.github.io/threadshift/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,89%);background:#fff9ee;color:#321f35;font:17px/1.55 system-ui}
+a{color:inherit;text-underline-offset:4px}header,footer,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+header{padding:22px 0;border-bottom:1px dashed #ac8d80}header b{font: bold 24px Georgia}header b span,small,em{color:#a1384a}
+main{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:6%;margin:6vw 0}
+small,strong{font:bold 13px system-ui;letter-spacing:.13em;text-transform:uppercase}
+h1{font:normal clamp(48px,6vw,85px)/.99 Georgia;letter-spacing:-.05em;margin:20px 0}
+p{max-width:40ch} .cta{display:inline-block;margin:12px 0;background:#842c44;color:white;text-decoration:none;font-weight:bold;border-radius:32px;padding:15px 24px}
+.cta:hover{background:#562038}aside,footer{font-size:14px;color:#705864}
+figure{margin:0;min-width:0}#scene{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #593d301a}
+canvas,input,#scene img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover}
+input{opacity:0;cursor:ew-resize}#scene:focus-within{outline:3px solid #842c44;outline-offset:4px}
+#bar{position:absolute;left:42%;height:100%;width:3px;background:white;box-shadow:0 0 5px #321f35}
+#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-48%,-50%);background:white;border-radius:100%;padding:4px 11px;font:bold 24px system-ui}
+label{position:absolute;bottom:12px;background:#27172be8;color:white;padding:4px 11px;border-radius:20px;font-size:13px}
+figcaption{margin-top:16px}section{border-block:1px dashed #ac8d80;padding:32px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+strong{display:block;color:#933249;margin-bottom:10px}footer{padding:22px 0}
+@media(max-width:780px){main,section{grid-template-columns:1fr;gap:26px}main{margin:34px 0}h1{font-size:clamp(45px,11vw,66px)}figcaption{font-size:12px}header b{font-size:20px}}
+</style></head><body>
+<header><b><span>✕</span> Threadshift</b><a href="./">Rally Arcade</a></header>
+<main><div><small>Cross-stitch progress</small>
+<h1>See what you <em>stitched.</em></h1>
+<p>Yesterday’s photo is tilted. Today’s is closer. Pick the same two stitches in each photo and Threadshift lines them up.</p>
+<a class="cta" href="https://dixit18.github.io/threadshift/">Compare my photos ↗</a>
+<aside>Free · No account · Photos stay in your browser</aside></div>
+<figure><div id="scene" role="group" aria-label="Alpine dusk sample. A partly stitched sunset on the left and the completed mountain landscape on the right.">
+<noscript><img alt="Threadshift cross-stitch sample" src="https://dixit18.github.io/threadshift/share.png"></noscript>
+</div><figcaption><b>Alpine dusk · Sample</b><span id="hint"></span></figcaption></figure></main>
+<section>
+<div><strong>01 / Choose photos</strong>Use two photos of the same piece. Flat fabric and similar lighting work best.</div>
+<div><strong>02 / Match stitches</strong>Pick two points far apart in the same order on both photos. This corrects scale and rotation, but can’t flatten folds.</div>
+<div><strong>03 / Save the pair</strong>Drag the divider or tap Flip view. Choose Save side by side for a PNG you can share.</div>
+</section><footer>Threadshift by Rally Arcade<a href="https://dixit18.github.io/threadshift/">Open tool ↗</a></footer>
+<script>
+function sheet(w, h) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return c;
+}
+function alpine() {
+  const a = sheet(1440, 1080),
+    g = a.getContext("2d");
+  let seed = 77;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = "#eed9bc";
+  g.fillRect(0, 0, 1440, 1080);
+  for (let i = 0; i < 1440; i += 4) {
+    g.fillStyle = i % 12 ? "#fff7e37a" : "#7d5c422c";
+    g.fillRect(i, 0, 2, 1080);
+    g.fillRect(0, i, 1440, 2);
+  }
+  const b = sheet(1440, 1080),
+    h = b.getContext("2d");
+  h.drawImage(a, 0, 0);
+  const palette = [
+    "#513864",
+    "#905288",
+    "#d46b82",
+    "#ff876d",
+    "#ffad67",
+    "#ffd990",
+    "#fff2c5",
+    "#a25272",
+    "#613e73",
+    "#382e5e",
+    "#286174",
+    "#144052",
+    "#113341",
+    "#418b89",
+    "#8bc8ad",
+    "#eb493c",
+  ];
+  function cross(c, x, y, k) {
+    c.save();
+    c.translate(12 * x + 6, 12 * y + 6);
+    c.rotate((rand() - 0.5) * 0.15);
+    c.lineCap = "round";
+    for (let d of [-1, 1]) {
+      for (let [color, w, t] of [
+        ["#34142a88", 6, 1],
+        [palette[k], 5, 0],
+        ["#fff9d840", 1.4, -1],
+      ]) {
+        c.strokeStyle = color;
+        c.lineWidth = w;
+        c.beginPath();
+        c.moveTo(-4, d * 4 + t);
+        c.lineTo(4, -d * 4 + t);
+        c.stroke();
+      }
+    }
+    c.restore();
+  }
+  const trees = [
+    [0, 17],
+    [10, 29],
+    [21, 39],
+    [30, 49],
+    [40, 55],
+    [76, 59],
+    [88, 47],
+    [101, 37],
+    [112, 18],
+    [119, 26],
+  ];
+  for (let y = 0; y < 90; y++)
+    for (let x = 0; x < 120; x++) {
+      let z = rand(),
+        k = Math.min(5, Math.floor((y + z * 2) / 8));
+      if ((x - 64) ** 2 + (y - 32) ** 2 < 15 ** 2) k = 6;
+      if (
+        y < 37 &&
+        Math.sin(x * 0.08 + y * 43) > 0.45 &&
+        [18, 19, 25, 31, 32].includes(y) &&
+        k !== 6
+      )
+        k = 5;
+      if (y < 19 && z > 0.986) k = 6;
+      let peak =
+        Math.min(
+          26 + Math.abs(x - 32) * 0.93,
+          20 + Math.abs(x - 91) * 1.04,
+          36 + Math.abs(x - 51) * 0.91,
+        ) +
+        Math.sin(x * 1.7) * 1.1;
+      if (y >= peak) {
+        k =
+          y - peak < 3 + 3 * Math.sin(x * 2)
+            ? 6
+            : (x < 50 ? x > 32 : x > 91)
+              ? 8
+              : 7;
+      }
+      if (y > 43 + 6 * Math.sin(x * 0.11) + 4 * Math.cos(x * 0.17)) k = 9;
+      if (y > 60 - Math.abs(x - 60) * 0.24 + 1.5 * Math.sin(x * 0.29)) k = 10;
+      if (y >= 60) {
+        let w = (y - 60) * 1.1 + 12;
+        if (Math.abs(x - 60) < w)
+          k =
+            Math.abs(x - 63) < z * 14 + 3
+              ? [3, 5, 6][y % 3]
+              : [13, 10, 14, 13, 10][y % 5];
+      }
+      for (let [u, t] of trees) {
+        let d = y - t;
+        if (
+          d >= 0 &&
+          Math.abs(x - u) < 0.8 + d * 0.26 * (0.55 + (d % 7) * 0.08) + z * 1.4
+        )
+          k = u % 3 ? 12 : 11;
+      }
+      if (y > 96 - Math.abs(x - 60) * 0.43 + Math.sin(x * 0.3) * 2)
+        k = z > 0.8 ? [3, 15, 5, 15][x % 4] : z > 0.6 ? 13 : 12;
+      cross(h, x, y, k);
+      if (
+        y < 33 + Math.sin(x * 0.18) * 4 + z * 2 ||
+        (y < 59 && k >= 7 && k <= 9 && z > 0.08) ||
+        (k === 12 && x < 18 && y < 69)
+      )
+        cross(g, x, y, k);
+      else {
+        g.fillStyle = "#68473455";
+        g.fillRect(x * 12, y * 12, 3, 3);
+      }
+    }
+  return [a, b];
+}
+
+const [before,after]=alpine(),scene=document.querySelector('#scene');
+scene.append(after,before);
+scene.insertAdjacentHTML('beforeend','<label style="left:12px">Before</label><label style="right:12px">After</label><div id="bar"></div><input aria-label="Reveal before photo" type="range" min="0" max="100" value="42">');
+const range=scene.querySelector('input');
+function reveal(){
+ before.style.clipPath='inset(0 '+(100-range.value)+'% 0 0)';
+ document.querySelector('#bar').style.left=range.value+'%';
+}
+range.addEventListener('input',reveal);
+reveal();
+document.querySelector('#hint').textContent='Drag to compare ↔';
+</script></body></html>
