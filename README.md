@@ -1,6 +1,6 @@
 # Rally Arcade
 
-A static browser arcade for Take or Trap. The homepage has a playable two-position chess warm-up and mode links. It uses plain HTML, CSS, JavaScript, and original SVG art. No third-party scripts, accounts, or build step are required.
+A static browser arcade for Take or Trap. Everyday tools link to Threadshift (/threadshift/), LanePulse (/lanepulse/) and Foldback (/foldback/) on the same host. The homepage has a playable two-position chess warm-up and mode links. It uses plain HTML, CSS, JavaScript, and original SVG art. No third-party scripts, accounts, or build step are required.
 
 ## Local preview
 
@@ -12,4 +12,4 @@ Publish this repository root on GitHub Pages. The game lives on the same host un
 
 ## Verification
 
-Check the desktop and mobile layouts, including 320 px width. Filter modes and confirm two 10-puzzle rounds and two arcade modes. Open the warm-up twice to try both positions. In one position White can play Rxd8 mate. In the other Nxg4 allows Rd1 mate. Check keyboard focus, Escape, reset, both game entry buttons, all four mode links, About, and Privacy.
+Check the desktop and mobile layouts, including 320 px width. Filter modes and confirm two 10-puzzle rounds and two arcade modes. Open the warm-up twice to try both positions. In one position White can play Rxd8 mate. In the other Nxg4 allows Rd1 mate. Check keyboard focus, Escape, reset, both game entry buttons, all four mode links, all three tool links, About, and Privacy.
