@@ -1,6 +1,6 @@
 # Rally Arcade
 
-A static browser arcade for Take or Trap. Everyday tools link to Barjump (/barjump/), Threadshift (/threadshift/), LanePulse (/lanepulse/) and Foldback (/foldback/) on the same host. The homepage has a playable two-position chess warm-up and mode links. It uses plain HTML, CSS, JavaScript, and original SVG art. No third-party scripts, accounts, or build step are required.
+A static browser arcade for Take or Trap and Cuecatch (/cuecatch/). Everyday tools link to Barjump (/barjump/), Threadshift (/threadshift/), LanePulse (/lanepulse/) and Foldback (/foldback/) on the same host. The homepage has a playable two-position chess warm-up and mode links. It uses plain HTML, CSS, JavaScript, and original SVG art. No third-party scripts, accounts, or build step are required.
 
 ## Local preview
 
